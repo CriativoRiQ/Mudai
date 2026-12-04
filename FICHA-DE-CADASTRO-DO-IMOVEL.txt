@@ -1,0 +1,56 @@
+FICHA DE CADASTRO DE IMÓVEL — mudaí
+Uma ficha por imóvel. Copie, preencha depois dos dois-pontos e envie junto com o zip das fotos.
+O que não souber ou não quiser mostrar, deixe em branco.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ID:
+Nome do imóvel (título que aparece no site):
+Finalidade (Venda / Aluguel / Venda e aluguel):
+Tipo (Casa / Casa térrea / Casa duplex / Apartamento / Lote / Comercial / outro):
+Destaque na página (Sim / Não):
+
+— VALORES —
+Valor de venda (R$):
+Valor do aluguel por mês (R$):
+Condomínio por mês (R$):
+IPTU por ano (R$):
+Aceita financiamento (Sim / Não):
+Aceita permuta (Sim / Não):
+Mobiliado (Sim / Não):
+
+— LOCALIZAÇÃO —
+Bairro:
+Cidade:
+Rua ou condomínio (deixe em branco para não mostrar):
+Link do Google Maps (opcional):
+
+— MEDIDAS —
+Área construída (m²):
+Área do terreno (m²):
+Quartos:
+Suítes:
+Banheiros:
+Vagas de garagem:
+
+— CARACTERÍSTICAS —
+(uma por linha: piscina, área gourmet, portaria 24h, energia solar, quintal, varanda...)
+-
+-
+-
+-
+
+— DESCRIÇÃO —
+(texto livre; pode pular linhas)
+
+
+— MÍDIA —
+Link do vídeo no YouTube (opcional):
+Fotos: no zip. A capa é a que vier com o nome 01 (ou diga aqui qual é):
+Ordem das fotos (opcional; ex.: fachada, sala, cozinha, quartos, área gourmet):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DICAS PARA AS FOTOS
+• De 6 a 20 fotos, na horizontal, JPG.
+• Tamanho bom: 1600 px de largura (até uns 500 KB cada). Foto direto do
+  celular também serve, mas deixa a página mais lenta.
+• Se puder, já nomeie na ordem: 01.jpg, 02.jpg, 03.jpg...

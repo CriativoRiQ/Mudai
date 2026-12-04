@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imóveis à venda e para alugar · mudaí</title>
+<meta name="description" content="Casas, duplex, lotes e imóveis comerciais à venda e para alugar com a mudaí. Anuncie também o seu imóvel.">
+<meta name="theme-color" content="#173B35">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/imoveis.css">
+
+<script>
+/* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ÁREA DE EDIÇÃO — mexa só daqui até o "FIM DA ÁREA DE EDIÇÃO".        ║
+   ║                                                                      ║
+   ║  • Cada imóvel fica entre { } e termina com vírgula.                 ║
+   ║  • Textos vão entre aspas "assim". Números sem aspas e sem ponto:    ║
+   ║    450000 (e não "450.000").                                         ║
+   ║  • sim/não: true ou false. Em branco: "" (texto) ou 0 (número).      ║
+   ║  • As fotos ficam em fotos/<pasta>/ e são listadas em "fotos",       ║
+   ║    na ordem em que aparecem. A primeira é a capa.                    ║
+   ║  • Para tirar um imóvel do ar sem apagar: publicado: false           ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+window.CONFIG = {
+  whatsapp: "",            // só números, com 55 + DDD. Ex.: "5584999999999"
+  telefone: "",            // como aparece no site. Ex.: "(84) 99999-9999"
+  email: "",
+  instagram: "",           // ex.: "https://instagram.com/mudai"
+  creci: "",
+  endereco: "",
+  linkSite: ""             // endereço do site principal (botão "Início"). Em branco esconde.
+};
+
+window.IMOVEIS = [
+  /* ───── ID 1 ───── */
+  {
+    id: 1,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 1 - Ecoville II",
+    titulo: "Ecoville II",
+    finalidade: "venda",                      // "venda", "aluguel" ou "venda e aluguel"
+    tipo: "",                                 // Casa, Casa térrea, Casa duplex, Apartamento, Lote, Comercial…
+    valorVenda: 0,                            // sem ponto: 450000  (0 = "Valor sob consulta")
+    valorAluguel: 0,                          // por mês
+    condominio: 0,                            // por mês
+    iptu: 0,                                  // por ano
+    bairro: "",
+    cidade: "",
+    endereco: "",                             // rua ou condomínio; em branco não aparece
+    mapa: "",                                 // link do Google Maps
+    areaConstruida: 0,                        // m²
+    areaTerreno: 0,                           // m²
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,                     // true = aceita
+    permuta: false,                           // true = aceita
+    mobiliado: false,
+    comodidades: [],                          // ex.: ["Piscina", "Área gourmet", "Portaria 24h"]
+    descricao: "",                            // para pular linha use \n
+    video: "",                                // link do YouTube (opcional)
+    fotos: []                                 // ex.: ["01.jpg", "02.jpg", "03.jpg"]  — a primeira é a capa
+  },
+
+  /* ───── ID 2 ───── */
+  {
+    id: 2,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 2 - Bosque dos Passaros",
+    titulo: "Bosque dos Pássaros",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 3 ───── */
+  {
+    id: 3,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 3 - Iguacu Parque",
+    titulo: "Iguaçu Parque",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 6 ───── */
+  {
+    id: 6,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 6 - Duplex 520 - Cajupiranga Cond Club",
+    titulo: "Duplex 520 – Cajupiranga Cond Club",
+    finalidade: "venda",
+    tipo: "Casa duplex",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 9 ───── */
+  {
+    id: 9,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 9 - Monte Carlo",
+    titulo: "Monte Carlo",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 11 ───── */
+  {
+    id: 11,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 11 - Terrea 3 - Cajupiranga Cond Club",
+    titulo: "Térrea 3 – Cajupiranga Cond Club",
+    finalidade: "venda",
+    tipo: "Casa térrea",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 12 ───── */
+  {
+    id: 12,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 12 - Terrea 366 - Cajupiranga Cond Club",
+    titulo: "Térrea 366 – Cajupiranga Cond Club",
+    finalidade: "venda",
+    tipo: "Casa térrea",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 14 ───── */
+  {
+    id: 14,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 14 - Extremoz",
+    titulo: "Extremoz",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 16 ───── */
+  {
+    id: 16,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 16 - Cajupiranga Lote",
+    titulo: "Lote em Cajupiranga",
+    finalidade: "venda",
+    tipo: "Lote",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 18 ───── */
+  {
+    id: 18,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 18 - Casa Terrea 69",
+    titulo: "Casa Térrea 69",
+    finalidade: "venda",
+    tipo: "Casa térrea",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 19 ───── */
+  {
+    id: 19,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 19 - Villa dos Ventos",
+    titulo: "Villa dos Ventos",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 21 ───── */
+  {
+    id: 21,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 21 - Duplex - Jardim Europa",
+    titulo: "Duplex – Jardim Europa",
+    finalidade: "venda",
+    tipo: "Casa duplex",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 24 ───── */
+  {
+    id: 24,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 24 - Casa Terrea - Cond Natural Ville",
+    titulo: "Casa Térrea – Cond. Natural Ville",
+    finalidade: "venda",
+    tipo: "Casa térrea",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 25 ───── */
+  {
+    id: 25,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 25 - Belo Jardim",
+    titulo: "Belo Jardim",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 27 ───── */
+  {
+    id: 27,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 27 - Casa Rua - Meio Lote Cajupiranga",
+    titulo: "Casa de rua – Meio lote Cajupiranga",
+    finalidade: "venda",
+    tipo: "Casa",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 30 ───── */
+  {
+    id: 30,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 30 - Casa Capim Macio",
+    titulo: "Casa em Capim Macio",
+    finalidade: "venda",
+    tipo: "Casa",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 33 ───── */
+  {
+    id: 33,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 33 - Comercial Prox a Prudente",
+    titulo: "Comercial próx. à Prudente",
+    finalidade: "venda",
+    tipo: "Comercial",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 35 ───── */
+  {
+    id: 35,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 35 - Res Vivendas do Mar",
+    titulo: "Res. Vivendas do Mar",
+    finalidade: "venda",
+    tipo: "",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  },
+
+  /* ───── ID 36 ───── */
+  {
+    id: 36,
+    publicado: true,
+    destaque: false,
+    pasta: "ID 36 - Duplex Mafra N Esperanca",
+    titulo: "Duplex Mafra – N. Esperança",
+    finalidade: "venda",
+    tipo: "Casa duplex",
+    valorVenda: 0,
+    valorAluguel: 0,
+    condominio: 0,
+    iptu: 0,
+    bairro: "",
+    cidade: "",
+    endereco: "",
+    mapa: "",
+    areaConstruida: 0,
+    areaTerreno: 0,
+    quartos: 0,
+    suites: 0,
+    banheiros: 0,
+    vagas: 0,
+    financiamento: false,
+    permuta: false,
+    mobiliado: false,
+    comodidades: [],
+    descricao: "",
+    video: "",
+    fotos: []
+  }
+];
+
+/* ═══════════════════════ FIM DA ÁREA DE EDIÇÃO ═══════════════════════ */
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#comprar" aria-label="mudaí — imóveis"><img src="assets/logo-verde.svg" alt="mudaí" width="112" height="34"></a>
+    <nav class="hd-nav" aria-label="Seções">
+      <a href="#comprar" data-nav="comprar">Comprar</a>
+      <a href="#alugar" data-nav="alugar">Alugar</a>
+      <a href="#vender" data-nav="vender">Anunciar imóvel</a>
+      <a href="" id="navSite" hidden>Início</a>
+    </nav>
+    <a class="btn btn-g hd-wa" id="hdWa" href="#vender" data-wa="Olá! Vim pela página de imóveis da mudaí e gostaria de atendimento."><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- LISTA -->
+  <div id="vLista">
+    <section class="hero">
+      <div class="wrap">
+        <p class="tag">mudaí imóveis</p>
+        <h1 id="hTitle">Imóveis <em>à venda</em></h1>
+        <p class="hero-sub" id="hSub">Escolha o seu próximo endereço. Todos os imóveis com fotos, valores e atendimento direto pelo WhatsApp.</p>
+        <div class="tabs" role="tablist" aria-label="O que você procura">
+          <a role="tab" href="#comprar" data-tab="comprar"><svg aria-hidden="true"><use href="#i-key"/></svg>Comprar</a>
+          <a role="tab" href="#alugar" data-tab="alugar"><svg aria-hidden="true"><use href="#i-house"/></svg>Alugar</a>
+          <a role="tab" href="#vender" data-tab="vender"><svg aria-hidden="true"><use href="#i-coin"/></svg>Anunciar o meu</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap list" id="secLista" aria-labelledby="count">
+      <form class="filters" id="filters" role="search" onsubmit="return false">
+        <div class="f f-q">
+          <label for="fq">Buscar</label>
+          <div class="qwrap"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="fq" type="search" placeholder="Nome, bairro ou ID" autocomplete="off"></div>
+        </div>
+        <div class="f"><label for="ftipo">Tipo</label><select id="ftipo"></select></div>
+        <div class="f"><label for="fbairro">Bairro / cidade</label><select id="fbairro"></select></div>
+        <div class="f"><label for="fquartos">Quartos</label>
+          <select id="fquartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></div>
+        <div class="f"><label for="fmax">Valor até</label><select id="fmax"></select></div>
+        <div class="f"><label for="fsort">Ordenar</label>
+          <select id="fsort"><option value="">Destaques</option><option value="menor">Menor valor</option><option value="maior">Maior valor</option><option value="area">Maior área</option><option value="id">Número do ID</option></select></div>
+      </form>
+      <div class="bar"><p id="count" aria-live="polite"></p><button type="button" class="clear" id="fclear" hidden>Limpar filtros</button></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ANUNCIAR -->
+    <section class="wrap sell" id="secVender" hidden aria-labelledby="sellT">
+      <div class="sell-intro">
+        <h2 id="sellT">Quer vender ou alugar <em>o seu imóvel?</em></h2>
+        <p>Conte para a gente o que você tem. Um corretor da mudaí retorna para combinar a avaliação e as fotos.</p>
+        <ol class="steps">
+          <li><b>1</b><span><strong>Você manda os dados</strong> pelo formulário ao lado, direto no nosso WhatsApp.</span></li>
+          <li><b>2</b><span><strong>A gente avalia</strong> e combina a visita para fotos e documentação.</span></li>
+          <li><b>3</b><span><strong>O imóvel entra no ar</strong> aqui na página, com fotos e todas as informações.</span></li>
+        </ol>
+      </div>
+      <form class="sell-form" id="sellForm" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Você quer">
+          <label><input type="radio" name="quer" value="Vender" checked><span>Vender</span></label>
+          <label><input type="radio" name="quer" value="Alugar"><span>Alugar</span></label>
+          <label><input type="radio" name="quer" value="Vender ou alugar"><span>Os dois</span></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
+          <label class="fld"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(84) 9 0000-0000" required></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>Tipo do imóvel</span>
+            <select name="tipo"><option>Casa</option><option>Casa térrea</option><option>Casa duplex</option><option>Apartamento</option><option>Casa em condomínio</option><option>Lote / terreno</option><option>Comercial</option><option>Outro</option></select></label>
+          <label class="fld"><span>Bairro e cidade</span><input name="local" placeholder="Ex.: Cajupiranga, Parnamirim"></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>Quartos</span><input name="quartos" inputmode="numeric" placeholder="Ex.: 3"></label>
+          <label class="fld"><span>Valor pretendido</span><input name="valor" inputmode="numeric" placeholder="Ex.: 450.000"></label>
+        </div>
+        <label class="fld"><span>Conte mais (opcional)</span><textarea name="msg" rows="3" placeholder="Área, condomínio, se aceita financiamento ou permuta…"></textarea></label>
+        <p class="ferr" id="sellErr" role="alert"></p>
+        <button class="btn btn-g wide" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- DETALHE -->
+  <article id="vDetalhe" hidden></article>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <img src="assets/logo-offwhite.svg" alt="mudaí" width="104" height="32">
+    <div class="ft-c" id="ftContato"></div>
+    <p class="ft-s">© Copyright <a href="https://www.instagram.com/riq.digital/" target="_blank" rel="noopener">RiQ Tecnologias Digitais</a>. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#vender" aria-label="Falar no WhatsApp" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Fotos do imóvel">
+  <div class="lb-top"><span id="lbN"></span><button type="button" class="lb-x" id="lbX" aria-label="Fechar fotos"><svg><use href="#i-x"/></svg></button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button type="button" class="lb-a lb-prev" id="lbPrev" aria-label="Foto anterior"><svg><use href="#i-l"/></svg></button>
+  <button type="button" class="lb-a lb-next" id="lbNext" aria-label="Próxima foto"><svg><use href="#i-r"/></svg></button>
+</div>
+
+<script src="js/imoveis.js"></script>
+</body>
+</html>

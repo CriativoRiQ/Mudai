@@ -1,0 +1,47 @@
+COMO ATUALIZAR A PÁGINA DE IMÓVEIS — mudaí
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+O QUE TEM NA PASTA
+  index.html   → a página E a lista de todos os imóveis (área de edição no topo)
+  fotos/       → uma pasta por imóvel: "ID 6 - Duplex 520 - Cajupiranga Cond Club"
+  css/ js/ assets/ → visual da página (não precisa mexer)
+
+ENDEREÇOS DA PÁGINA
+  index.html#comprar   imóveis à venda (é a que abre direto)
+  index.html#alugar    imóveis para alugar
+  index.html#vender    formulário "anunciar o meu imóvel" (vai pro WhatsApp)
+  index.html#imovel-6  página do imóvel ID 6 (dá para mandar esse link para o cliente)
+
+PRIMEIRA VEZ
+  No topo do index.html, em CONFIG, coloque o WhatsApp da mudaí
+  (só números com 55 e DDD, ex.: "5584999999999"). Sem ele os botões
+  de WhatsApp ficam escondidos.
+
+CADASTRAR UM IMÓVEL NOVO
+  1. Preencha a FICHA-DE-CADASTRO-DO-IMOVEL.txt e mande com o zip das fotos.
+  2. Você recebe de volta: o index.html atualizado + a pasta de fotos do imóvel.
+  3. Substitua o index.html no site e coloque a pasta nova dentro de fotos/.
+  Pronto. Nada mais muda.
+
+TROCAR INFORMAÇÕES DE UM IMÓVEL (preço, texto...)
+  Ou manda pra mim o que mudou, ou edita direto no index.html, no bloco do ID.
+  Ex.: valorVenda: 520000   (sem ponto, sem R$)
+
+TROCAR FOTOS
+  Substitua os arquivos na pasta do imóvel. Se os nomes continuarem iguais
+  (01.jpg, 02.jpg...), não precisa mexer no index. Se adicionar ou tirar
+  fotos, atualize a linha  fotos: ["01.jpg", "02.jpg", ...]  do imóvel.
+
+TIRAR DO AR SEM APAGAR (vendido/alugado)
+  No bloco do imóvel: publicado: false
+
+CUIDADOS
+  • O nome da pasta em fotos/ tem que ser igual ao campo  pasta  do imóvel.
+  • Nomes de pasta e de foto sem acento e sem ç (evita foto quebrada no servidor).
+  • Se a página aparecer com o aviso "Não foi possível ler a lista de imóveis",
+    faltou uma vírgula, aspa ou colchete na última edição.
+
+PUBLICAR
+  É uma página estática: sobe a pasta inteira em qualquer hospedagem
+  (Hostinger, cPanel, Netlify, etc.), por exemplo em  seusite.com.br/imoveis/.
+  Também abre direto no computador, com dois cliques no index.html.
